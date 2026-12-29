@@ -1,93 +1,192 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>Copia & Cola · Preferências</title>
   <style>
     :root {
-      color-scheme: light dark;
-      font: 14px Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      --bg: light-dark(#f7f8ff, #131827);
-      --surface: light-dark(#fff, #1d2535);
-      --surface-alt: light-dark(#f5f6fb, #242d3f);
-      --text: light-dark(#20243a, #f3f5fd);
-      --muted: light-dark(#6f7990, #a7b3ca);
-      --border: light-dark(#e5e8f1, #313a4f);
-      --accent: light-dark(#6d5bea, #9888ff);
-      background: var(--bg); color: var(--text);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color-scheme: dark;
+      --bg:#0d101c; --panel:#161b2a; --elevated:#1d2436; --line:#30384c;
+      --text:#f5f4ff; --muted:#a2abc0; --faint:#7d88a2;
+      --primary:#9a89ff; --primary-soft:rgba(155,136,255,.13); --green:#71d8ba;
+      --shadow:0 32px 80px rgba(0,0,0,.23);
     }
-    * {box-sizing:border-box}
-    body {max-width:650px; margin:60px auto; padding:0 22px 48px}
-    .brand {display:flex; gap:16px; align-items:center; margin-bottom:27px}
-    .brand-icon {display:grid; place-items:center; flex:none; width:55px; height:55px;
-      border-radius:17px; background:linear-gradient(145deg,#8d7dff,#6450dd);
-      color:white; box-shadow:0 8px 24px rgba(109,91,234,.27); font-size:30px; font-weight:700}
-    .eyebrow {color:var(--accent); font-size:10px; font-weight:800; letter-spacing:1.15px; margin-bottom:5px}
-    h1 {font-size:26px; letter-spacing:-.8px; margin:0 0 5px; line-height:1.12}
-    .description {margin:0; color:var(--muted); line-height:1.5; font-size:12px}
-    .card {padding:26px; background:var(--surface); border:1px solid var(--border);
-      border-radius:20px; box-shadow:0 14px 40px rgba(17,24,49,.07)}
-    .section-title {font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.8px;
-      text-transform:uppercase; margin:1px 0 20px}
-    .grid {display:grid; grid-template-columns:1fr 1fr; gap:17px}
-    .field {margin-bottom:22px}
-    label {display:block; font-weight:680; font-size:12px; margin-bottom:9px}
-    input[type=number],textarea {width:100%; border:1px solid var(--border); outline:none;
-      background:var(--surface-alt); color:var(--text); border-radius:11px;
-      padding:12px 13px; font:inherit; transition:border-color .16s, box-shadow .16s}
-    input[type=number]:focus,textarea:focus {border-color:var(--accent); box-shadow:0 0 0 3px light-dark(#f1edff,#292643)}
-    textarea {resize:vertical; min-height:88px; line-height:1.6}
-    .toggle {display:flex; align-items:center; gap:11px; padding:14px 15px;
-      border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); margin-bottom:23px}
-    .toggle input {accent-color:var(--accent); width:17px; height:17px; margin:0; cursor:pointer}
-    .toggle label {margin:0; cursor:pointer}
-    .hint {font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.5}
-    .actions {border-top:1px solid var(--border); padding-top:19px; display:flex; align-items:center; gap:13px; flex-wrap:wrap}
-    button {border:1px solid #6754e5; color:white; border-radius:11px;
-      background:linear-gradient(135deg,#8774ff,#6751df); padding:12px 19px;
-      font:inherit; font-weight:750; cursor:pointer}
-    button:hover {filter:brightness(1.08)}
-    button:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
-    #status {font-size:12px; color:var(--accent)}
-    @media(max-width:550px) {body {margin:30px auto; padding:0 14px 30px} .card {padding:18px} .grid {grid-template-columns:1fr; gap:0}}
+    @media (prefers-color-scheme: light) {
+      :root {color-scheme:light;--bg:#f5f6fc;--panel:#fff;--elevated:#f4f5fb;
+        --line:#e3e5f0;--text:#20243a;--muted:#5c677e;--faint:#8791a5;
+        --primary:#6e58e3;--primary-soft:rgba(107,84,227,.09);--green:#137e67;
+        --shadow:0 32px 80px rgba(43,36,84,.07)}
+    }
+    *, *::before, *::after {box-sizing:border-box}
+    body {margin:0; min-height:100vh; color:var(--text); background:
+      radial-gradient(ellipse 45vw 35vw at 10% -10%, rgba(119,83,235,.13),transparent 70%),
+      radial-gradient(ellipse 34vw 34vw at 98% 85%, rgba(69,94,201,.07),transparent 70%),var(--bg)}
+    button,input,textarea {font:inherit}
+    button,a { -webkit-tap-highlight-color:transparent }
+    a {color:inherit;text-decoration:none}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {outline:2px solid var(--primary);outline-offset:3px}
+    .shell {max-width:1240px;margin:auto;padding:0 38px 72px}
+    .topbar {height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}
+    .identity {display:flex;align-items:center;gap:13px}
+    .logo {width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:#fff;
+      background:linear-gradient(135deg,#ab9aff,#7254e7);box-shadow:0 9px 25px rgba(105,77,225,.35)}
+    .logo svg {width:23px;height:23px}
+    .product {font-weight:800;font-size:15px;letter-spacing:-.3px}
+    .product-sub {font-size:11px;color:var(--muted)}
+    .top-actions {display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}
+    .version {border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel);font-size:11px;color:var(--primary);font-weight:750}
+    .docs {display:inline-flex;align-items:center;gap:7px;transition:color .15s}
+    .docs:hover {color:var(--primary)}
+    .layout {display:grid;grid-template-columns:minmax(330px,.89fr) minmax(480px,1.15fr);gap:clamp(30px,5vw,72px);padding-top:64px;align-items:start}
+    .sidebar {position:sticky;top:32px;min-width:0}
+    .eyebrow {display:flex;align-items:center;gap:9px;color:var(--primary);text-transform:uppercase;font-size:11px;letter-spacing:1.6px;font-weight:800}
+    .eyebrow::before {content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 14px var(--primary)}
+    h1 {font-size:clamp(38px,4vw,55px);line-height:1.08;letter-spacing:-2.5px;font-weight:840;max-width:520px;margin:20px 0 18px}
+    h1 span {color:var(--primary)}
+    .intro {font-size:14px;line-height:1.8;color:var(--muted);max-width:400px;margin:0 0 34px}
+    .preview-wrap {border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:17px;box-shadow:var(--shadow);max-width:440px;position:relative}
+    .preview-wrap::after {content:'';position:absolute;inset:-1px;pointer-events:none;border-radius:24px;
+      background:linear-gradient(125deg,rgba(175,148,255,.17),transparent 45%,transparent 70%,rgba(175,148,255,.08));mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);mask-composite:exclude;padding:1px}
+    .preview-top {display:flex;justify-content:space-between;align-items:center;padding:2px 3px 16px}
+    .preview-top strong {font-size:11px;letter-spacing:.6px;font-weight:800;text-transform:uppercase;color:var(--muted)}
+    .preview-top .demo {font-size:10px;color:var(--faint);display:flex;align-items:center;gap:6px}
+    .demo-dot {width:6px;height:6px;border-radius:50%;background:var(--primary)}
+    .preview-pane {background:#121724;color:#f5f3ff;border:1px solid #343c53;border-radius:18px;overflow:hidden}
+    .preview-head {padding:17px;display:flex;gap:12px;align-items:center;background:radial-gradient(ellipse at 0% 0%,rgba(123,94,239,.33),transparent 80%),#1c2032}
+    .mini-logo {width:33px;height:33px;flex:none;border-radius:10px;background:linear-gradient(135deg,#b09dff,#6950dd);display:grid;place-items:center;font-weight:900;color:white;font-size:19px}
+    .mini-brand {font-weight:760;font-size:13px;line-height:1.2}
+    .mini-sub {font-size:10px;color:#aeb5ce;margin-top:3px}
+    .mini-body {padding:17px}
+    [hidden] {display:none !important}
+    .mini-label {font-size:10px;color:#b7b5d9;font-weight:800;text-transform:uppercase;letter-spacing:.95px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .mini-clip {display:flex;align-items:center;gap:12px;background:linear-gradient(105deg,#30284c,#202639);border:1px solid #4f426e;border-radius:13px;padding:11px;margin-bottom:18px}
+    .clip-art {width:41px;height:43px;border-radius:9px;background:linear-gradient(135deg,#6c58c9,#b5a6fa);display:grid;place-items:center;font-size:18px;color:white}
+    .mini-file-name {font-weight:770;font-size:11px}.mini-meta {font-size:10px;color:#aab0c9;margin-top:3px}
+    .mini-cta {margin-left:auto;color:#c9bfff;font-size:17px}
+    .mini-search {padding:11px 13px;color:#8591ac;border:1px solid #364055;border-radius:10px;font-size:10px;margin-bottom:8px;background:#1c2333}
+    .mini-file {display:flex;align-items:center;gap:10px;padding:9px 5px}
+    .mini-file + .mini-file {border-top:1px solid #282f40}
+    .mini-fileicon {display:grid;place-items:center;width:32px;height:34px;border-radius:9px;background:#282e48;color:#b4a4ff;font-size:11px;font-weight:800}
+    .mini-filedetails {flex:1;min-width:0}.mini-filedetails b {font-weight:700;font-size:10px;display:block}.mini-filedetails small {font-size:9px;color:#929fba}
+    .mini-tag {font-size:9px;color:#a99cfc;border:1px solid #504568;background:#2b2644;border-radius:6px;padding:2px 6px}
+    .preview-note {display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:11px;margin:17px 4px 0;line-height:1.6}
+    .preview-note svg {color:var(--green);flex:none;margin-top:2px}
+    .page-content {min-width:0}
+    .section-top {display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:3px 0 26px}
+    .section-top h2 {font-size:25px;letter-spacing:-.9px;line-height:1.3;margin:7px 0 0}
+    .section-top p {color:var(--muted);font-size:12px;margin:0;max-width:260px;text-align:right}
+    .section-card {background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:19px}
+    .card-heading {padding:23px 25px 20px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid var(--line)}
+    .card-icon {width:41px;height:41px;border-radius:12px;flex:none;display:grid;place-items:center;color:var(--primary);background:var(--primary-soft);border:1px solid rgba(149,130,255,.18)}
+    .card-heading h3 {font-size:15px;letter-spacing:-.2px;margin:1px 0 3px}
+    .card-heading p {font-size:11px;color:var(--muted);margin:0}
+    .card-body {padding:23px 25px 25px}
+    .field-grid {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .field label {display:block;font-weight:750;margin-bottom:8px;font-size:12px}
+    .field .hint {font-size:11px;color:var(--faint);line-height:1.55;margin:8px 0 0}
+    .input-wrap {position:relative}
+    input[type=number],textarea {width:100%;color:var(--text);background:var(--elevated);border:1px solid var(--line);border-radius:11px;padding:12px 13px;transition:border-color .16s,box-shadow .16s}
+    input[type=number] {padding-right:56px}
+    input[type=number]:focus,textarea:focus {outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+    .unit {position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:800;color:var(--faint);pointer-events:none}
+    textarea {min-height:95px;resize:vertical;line-height:1.65}
+    textarea::placeholder {color:var(--faint)}
+    .option-row {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1px 0}
+    .option-main {min-width:0}.option-main strong {font-size:13px;display:block}.option-main span {font-size:11px;color:var(--muted);display:block;margin-top:4px;max-width:350px}
+    .switch {position:relative;display:inline-block;width:47px;height:27px;flex:none}
+    .switch input {position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+    .switch-track {pointer-events:none;width:47px;height:27px;display:block;background:#474e63;border-radius:99px;transition:background .2s;border:1px solid rgba(255,255,255,.07)}
+    .switch-track::after {content:'';position:absolute;width:19px;height:19px;top:4px;left:4px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0004;transition:transform .2s}
+    .switch input:checked + .switch-track {background:linear-gradient(90deg,#8065ed,#a08dff)}
+    .switch input:checked + .switch-track::after {transform:translateX(20px)}
+    .switch input:focus-visible + .switch-track {outline:2px solid var(--primary);outline-offset:3px}
+    .privacy-tip {display:flex;gap:11px;align-items:flex-start;background:var(--primary-soft);border:1px solid rgba(145,127,250,.18);border-radius:12px;padding:13px 14px;color:var(--muted);font-size:11px;line-height:1.6;margin-top:16px}
+    .privacy-tip svg {flex:none;color:var(--primary);margin-top:1px}
+    .privacy-tip strong {color:var(--text)}
+    .actions {display:flex;align-items:center;gap:14px;margin-top:26px;padding:17px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+    .save {cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:13px 23px;border:0;border-radius:12px;background:linear-gradient(115deg,#a18bff,#7156e8);color:#fff;font-weight:780;box-shadow:0 8px 24px rgba(112,83,231,.24);transition:filter .15s,transform .15s}
+    .save:hover {filter:brightness(1.08);transform:translateY(-1px)}
+    .save:disabled {opacity:.65;cursor:wait;transform:none}
+    #status {font-size:11px;color:var(--muted)}
+    #status[data-state="saved"] {color:var(--green)}
+    #status[data-state="error"] {color:#ff929b}
+    .footnote {font-size:11px;color:var(--faint);line-height:1.6;margin:0}
+    @media(max-width:1000px){.layout {grid-template-columns:1fr;padding-top:36px;gap:38px}.sidebar{position:static}.preview-wrap{max-width:none}.sidebar h1{max-width:660px}.intro{max-width:620px;margin-bottom:24px}.preview-pane{max-width:550px;margin:auto}}
+    @media(max-width:640px){.shell{padding:0 18px 38px}.topbar{height:76px}.docs{display:none}.layout{padding-top:30px}.section-top{display:block}.section-top p{text-align:left;margin-top:8px}.field-grid{grid-template-columns:1fr}.card-heading,.card-body{padding:18px}.preview-wrap{padding:12px}.actions{align-items:flex-start;flex-direction:column}.top-actions{gap:7px}h1{font-size:40px;letter-spacing:-1.6px}}
+    @media(prefers-reduced-motion:reduce){.switch-track,.switch-track::after,.save,input,textarea{transition:none}}
   </style>
 </head>
 <body>
-  <header class="brand">
-    <span class="brand-icon" aria-hidden="true">↥</span>
-    <div>
-      <div class="eyebrow">PREFERÊNCIAS DA EXTENSÃO</div>
-      <h1>Copia & Cola</h1>
-      <p class="description">Personalize seu painel de anexos rápidos.</p>
-    </div>
-  </header>
-  <form class="card" id="preferences">
-    <div class="section-title">Arquivos recentes</div>
-    <div class="grid">
-      <div class="field">
-        <label for="recentCount">Downloads exibidos</label>
-        <input id="recentCount" type="number" min="1" max="20" required>
+  <div class="shell">
+    <header class="topbar">
+      <div class="identity">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 17v3h16v-3"/></svg>
+        </div>
+        <div><div class="product">Copia &amp; Cola</div><div class="product-sub">Extensão para Chrome</div></div>
       </div>
-      <div class="field">
-        <label for="maxFileMB">Tamanho máximo por arquivo (MB)</label>
-        <input id="maxFileMB" type="number" min="1" max="40" required>
+      <nav class="top-actions" aria-label="Links do projeto">
+        <a class="docs" href="https://github.com/bielcerroni/copia-e-cola#readme" target="_blank" rel="noopener noreferrer">Documentação ↗</a>
+        <span class="version">v0.1.3</span>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="eyebrow">Um jeito melhor de anexar</div>
+        <h1>Seus arquivos.<br><span>Seu ritmo.</span></h1>
+        <p class="intro">Tudo o que você precisa para anexar, mais perto de você. Ajuste o Copia &amp; Cola para acompanhar a forma como trabalha.</p>
+        <section class="preview-wrap" aria-label="Prévia ilustrativa do painel">
+          <div class="preview-top"><strong>Como fica no navegador</strong><span class="demo"><i class="demo-dot"></i> Prévia ilustrativa</span></div>
+          <div class="preview-pane">
+            <div class="preview-head"><div class="mini-logo">↥</div><div><div class="mini-brand">Copia &amp; Cola</div><div class="mini-sub">Arquivos prontos para anexar</div></div></div>
+            <div class="mini-body">
+              <div class="mini-label" id="previewClipboardLabel">Área de transferência</div>
+              <div class="mini-clip" id="previewClipboard"><div class="clip-art">▧</div><div><div class="mini-file-name">Imagem copiada</div><div class="mini-meta">Prévia ilustrativa</div></div><span class="mini-cta">↗</span></div>
+              <div class="mini-label"><span>Downloads recentes</span><span id="previewRecent">8 arquivos</span></div>
+              <div class="mini-search">⌕&nbsp;&nbsp; Buscar arquivo pelo nome...</div>
+              <div class="mini-file"><div class="mini-fileicon">PNG</div><div class="mini-filedetails"><b>captura-de-tela.png</b><small>Imagem</small></div><div class="mini-tag">PNG</div></div>
+              <div class="mini-file"><div class="mini-fileicon">PDF</div><div class="mini-filedetails"><b>documento.pdf</b><small>Documento</small></div><div class="mini-tag">PDF</div></div>
+            </div>
+          </div>
+          <div class="preview-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Prévia com arquivos fictícios. Suas imagens e seus downloads não são enviados para esta tela.</span>
+          </div>
+        </section>
+      </aside>
+
+      <div class="page-content">
+        <div class="section-top"><div><div class="eyebrow">Personalização</div><h2>Preferências</h2></div><p>Um painel sob medida para seus anexos.</p></div>
+        <form id="preferences">
+          <section class="section-card" aria-labelledby="recentHeading">
+            <div class="card-heading"><div class="card-icon" aria-hidden="true">▤</div><div><h3 id="recentHeading">Downloads recentes</h3><p>Controle quantos arquivos aparecem e o tamanho máximo permitido.</p></div></div>
+            <div class="card-body"><div class="field-grid">
+              <div class="field"><label for="recentCount">Arquivos exibidos</label><div class="input-wrap"><input id="recentCount" type="number" min="1" max="20" step="1" required><span class="unit">arquivos</span></div><p class="hint">Mostra de 1 a 20 downloads recentes.</p></div>
+              <div class="field"><label for="maxFileMB">Tamanho máximo</label><div class="input-wrap"><input id="maxFileMB" type="number" min="1" max="40" step="1" required><span class="unit">MB</span></div><p class="hint">Arquivos maiores usam o seletor padrão.</p></div>
+            </div></div>
+          </section>
+          <section class="section-card" aria-labelledby="clipboardHeading">
+            <div class="card-heading"><div class="card-icon" aria-hidden="true">▧</div><div><h3 id="clipboardHeading">Área de transferência</h3><p>Aproveite imagens copiadas sem precisar salvá-las antes.</p></div></div>
+            <div class="card-body">
+              <div class="option-row"><div class="option-main"><strong>Exibir imagens copiadas</strong><span>Mostra imagens disponíveis ao abrir o painel. Quando necessário, use Ctrl+V com o painel selecionado.</span></div><label class="switch" aria-label="Mostrar imagens da área de transferência"><input id="showClipboard" type="checkbox" aria-label="Mostrar imagens da área de transferência"><span class="switch-track"></span></label></div>
+            </div>
+          </section>
+          <section class="section-card" aria-labelledby="privacyHeading">
+            <div class="card-heading"><div class="card-icon" aria-hidden="true">♢</div><div><h3 id="privacyHeading">Privacidade e controle</h3><p>Escolha os sites nos quais o painel não deve ser exibido.</p></div></div>
+            <div class="card-body"><div class="field"><label for="excludedSites">Sites ignorados</label><textarea id="excludedSites" placeholder="exemplo.com&#10;intranet.empresa.com" spellcheck="false"></textarea><p class="hint">Um domínio por linha. Subdomínios também são ignorados.</p></div>
+              <div class="privacy-tip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Privacidade em primeiro lugar.</strong> As preferências são salvas localmente. Arquivos só são anexados ao site quando você os escolhe.</span></div>
+            </div>
+          </section>
+          <div class="actions"><button class="save" type="submit" id="saveButton"><span aria-hidden="true">✓</span> Salvar alterações</button><span id="status" role="status" aria-live="polite">Altere as opções e salve suas preferências.</span></div>
+          <p class="footnote">Copia &amp; Cola é um projeto independente, sem vínculo com o Opera. Código-fonte aberto sob licença MIT.</p>
+        </form>
       </div>
-    </div>
-    <div class="toggle">
-      <input id="showClipboard" type="checkbox">
-      <label for="showClipboard">Mostrar imagens da área de transferência</label>
-    </div>
-    <div class="field">
-      <label for="excludedSites">Sites onde o painel não deve aparecer</label>
-      <textarea id="excludedSites" placeholder="exemplo.com&#10;intranet.empresa.com"></textarea>
-      <p class="hint">Informe um domínio por linha. Os subdomínios também serão ignorados.</p>
-    </div>
-    <div class="actions">
-      <button type="submit">Salvar preferências</button>
-      <span id="status" role="status" aria-live="polite"></span>
-    </div>
-  </form>
+    </main>
+  </div>
   <script src="shared.js"></script>
   <script src="options.js"></script>
 </body>

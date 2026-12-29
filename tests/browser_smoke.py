@@ -31,13 +31,13 @@ with sync_playwright() as pw:
     page.locator('#cc-extension-root').wait_for(state='attached', timeout=5000)
     page.wait_for_function('() => window.__testRoot?.querySelectorAll(".item").length === 10')
     print('PASS: painel aberto e listagem com 10 arquivos')
-    page.screenshot(path='/mnt/data/copia-e-cola-dark-v0.1.1.png')
+    page.screenshot(path='/mnt/data/copia-e-cola-panel-v0.1.3.png')
     geometry = page.evaluate('''() => {
       const root = window.__testRoot;
       const r = sel => root.querySelector(sel).getBoundingClientRect().toJSON();
       return {panel:r('.panel'), header:r('.head'), scroller:r('.scroller'), footer:r('.footer')};
     }''')
-    assert geometry['panel']['height'] <= 620
+    assert geometry['panel']['height'] <= 650
     assert geometry['footer']['bottom'] <= geometry['panel']['bottom']
     assert geometry['scroller']['bottom'] <= geometry['footer']['top'] + 1
     print('PASS: rolagem isolada no corpo, com cabeçalho e rodapé fixos')
@@ -54,6 +54,24 @@ with sync_playwright() as pw:
     }''')
     assert page.evaluate('() => window.__testRoot.querySelectorAll(".item").length') == 10
     print('PASS: busca filtra e restaura downloads')
+    # Filtra pela categoria sem eliminar os downloads originais.
+    page.evaluate('''() => {
+      const chips = [...window.__testRoot.querySelectorAll('.filterChip')];
+      chips.find(chip => chip.textContent === 'Imagens').click();
+    }''')
+    assert page.evaluate('() => window.__testRoot.querySelectorAll(".item").length') == 9
+    page.evaluate('''() => {
+      const chips = [...window.__testRoot.querySelectorAll('.filterChip')];
+      chips.find(chip => chip.textContent === 'Outros').click();
+    }''')
+    assert page.evaluate('() => window.__testRoot.querySelectorAll(".item").length') == 1
+    page.evaluate('''() => {
+      const chips = [...window.__testRoot.querySelectorAll('.filterChip')];
+      chips.find(chip => chip.textContent === 'Todos').click();
+    }''')
+    assert page.evaluate('() => window.__testRoot.querySelectorAll(".item").length') == 10
+    print('PASS: filtros por imagens e outros, com retorno a todos')
+
     page.evaluate('() => window.__testRoot.querySelector("[data-key=\\"download:10\\"]").click()')
     page.wait_for_timeout(100)
     assert page.locator('#state').text_content() == 'exemplo.png'

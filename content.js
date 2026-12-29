@@ -13,6 +13,7 @@
   let clipPreviewUrl = null;
   let downloads = [];
   let filterText = '';
+  let filterKind = 'all';
   let selected = new Set();
   let fileAccess = false;
   let anchor = {x: 24, y: 80};
@@ -219,6 +220,90 @@
     @media (prefers-reduced-motion: reduce) {
       .clipboard, .item, .search, .minor, .primary, .close { transition: none; }
     }
+
+    /* Aurora UI — interface isolada no Shadow DOM, sem estilos globais na página. */
+    :host {
+      --cc-bg:#fafaff;--cc-surface:#fff;--cc-raised:#f3f4fb;
+      --cc-text:#242438;--cc-sub:#68728a;--cc-faint:#8a93aa;
+      --cc-border:#e4e4f0;--cc-accent:#7660e8;--cc-accent-text:#654fd7;
+      --cc-accent-soft:#f0edff;--cc-head:#f6f4ff;--cc-scroll:#b9bbd0;
+      --cc-shadow:0 32px 88px rgba(32,27,75,.20),0 8px 24px rgba(35,26,73,.12);
+    }
+    @media (prefers-color-scheme:dark) {
+      :host {
+        --cc-bg:#121723;--cc-surface:#1b2332;--cc-raised:#202a3c;
+        --cc-text:#f5f3ff;--cc-sub:#abb5cd;--cc-faint:#8794b0;
+        --cc-border:#344056;--cc-accent:#ac94ff;--cc-accent-text:#c0acff;
+        --cc-accent-soft:#302847;--cc-head:#23203a;--cc-scroll:#52617a;
+        --cc-shadow:0 35px 90px rgba(0,0,0,.58),0 8px 20px rgba(0,0,0,.3);
+      }
+    }
+    .panel {width:min(432px,calc(100vw - 20px));max-height:min(650px,calc(100vh - 20px));
+      border-radius:22px;border:1px solid var(--cc-border);}
+    .head {position:relative;gap:12px;padding:17px 19px 17px;border-bottom:1px solid var(--cc-border);
+      background:radial-gradient(ellipse at 17% -26%,rgba(141,100,255,.24),transparent 70%),
+        linear-gradient(120deg,var(--cc-head),var(--cc-bg));}
+    .head::after {position:absolute;content:'';height:2px;left:19px;right:19px;bottom:0;
+      background:linear-gradient(90deg,var(--cc-accent),transparent 76%);opacity:.75}
+    .logo {width:47px;height:47px;border-radius:15px;box-shadow:0 9px 24px rgba(115,83,231,.3);
+      background:linear-gradient(135deg,#b4a1ff 0%,#7860e8 55%,#624dd0 100%)}
+    .brandEyebrow {font-size:8px;font-weight:820;letter-spacing:1.65px;color:var(--cc-accent-text);margin-bottom:3px}
+    .name {font-size:16px;letter-spacing:-.6px;font-weight:820}
+    .subtitle {font-size:10.5px;margin-top:4px}
+    .close {align-self:flex-start;border-radius:10px;background:var(--cc-raised);width:30px;height:30px}
+    .close:hover {color:var(--cc-text)}
+    .body {padding:18px 18px 11px}
+    .section {margin-bottom:20px}
+    .label {margin-bottom:12px;font-size:10px;letter-spacing:1px;color:var(--cc-sub)}
+    .labelTitle svg {color:var(--cc-accent-text)}
+    .labelCount {font-size:10px;border:1px solid rgba(158,130,250,.18);padding:4px 9px}
+    .clipboard {position:relative;overflow:hidden;min-height:87px;border-radius:16px;
+      border-color:rgba(150,127,251,.3);padding:12px;gap:12px;
+      background:linear-gradient(112deg,var(--cc-accent-soft) 0%,var(--cc-surface) 96%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .clipboard::before {content:'';position:absolute;width:125px;height:125px;top:-80px;right:0;border-radius:50%;
+      background:var(--cc-accent);opacity:.07;filter:blur(20px);pointer-events:none}
+    .clipboard:hover {box-shadow:0 6px 17px rgba(87,66,176,.08);transform:none}
+    .preview {width:59px;height:59px;border-radius:12px}
+    .clipEyebrow {font-size:9px;letter-spacing:1.25px}
+    .clipName {font-size:13px;letter-spacing:-.15px}
+    .clipHint {font-size:10px}
+    .clipArrow {width:30px;height:30px;border-radius:10px}
+    .search {height:43px;border-radius:12px;background:var(--cc-surface);margin-bottom:12px;padding:0 12px}
+    .search input {font-size:12px}
+    .fileFilters {display:flex;align-items:center;gap:7px;margin:0 0 12px}
+    .filterChip {border:1px solid var(--cc-border);border-radius:999px;background:var(--cc-surface);
+      color:var(--cc-sub);padding:6px 11px;font-weight:700;font-size:10px;transition:all .15s}
+    .filterChip:hover {border-color:var(--cc-accent);color:var(--cc-text)}
+    .filterChip.active {color:var(--cc-accent-text);background:var(--cc-accent-soft);border-color:rgba(162,135,255,.4)}
+    .files {gap:5px}
+    .item {min-height:62px;gap:11px;border-radius:12px;border:1px solid transparent;padding:8px 9px}
+    .item:hover {background:var(--cc-surface);border-color:var(--cc-border)}
+    .item.selected,.clipboard.selected {border-color:var(--cc-accent);background:var(--cc-accent-soft)}
+    .fileIcon {width:45px;height:45px;border-radius:12px;background:var(--cc-raised);font-size:10px}
+    .fileIcon.type-image {background:rgba(127,111,252,.13);color:#aa99ff}
+    .fileIcon.type-sheet {background:rgba(60,188,141,.13);color:#3dbf91}
+    .fileIcon.type-doc {background:rgba(78,139,243,.12);color:#78a8ff}
+    .fileTag {border-radius:7px;font-size:9px;font-weight:760;padding:4px 6px;background:var(--cc-raised)}
+    .fileTag.type-image {color:var(--cc-accent-text);background:var(--cc-accent-soft);border-color:rgba(151,125,240,.3)}
+    .fileTag.type-sheet {color:#45bc91;background:rgba(60,188,141,.1);border-color:rgba(60,188,141,.22)}
+    .fileTag.type-doc {color:#83aefc;background:rgba(78,139,243,.1);border-color:rgba(78,139,243,.25)}
+    .fileTitle {font-size:12px;letter-spacing:-.12px}
+    .fileMeta {font-size:10px;margin-top:4px}
+    .footer {padding:13px 18px 8px;gap:9px;background:var(--cc-bg)}
+    .minor,.primary {border-radius:12px;min-height:44px;font-size:11.5px;font-weight:760;line-height:1.35}
+    .minor {flex:1.2;background:var(--cc-surface)}
+    .primary {flex:1;border:1px solid #8067e9;background:linear-gradient(120deg,#a58aff,#7456e6);
+      box-shadow:0 5px 18px rgba(111,82,218,.2)}
+    .primary:disabled {box-shadow:none;opacity:.52}
+    .bottom {padding:4px 19px 12px;font-size:10px;color:var(--cc-faint)}
+    .keyboardHelp {display:flex;align-items:center;gap:7px}
+    .keyboardHelp kbd {font:750 9px system-ui,sans-serif;color:var(--cc-sub);
+      border:1px solid var(--cc-border);border-radius:5px;padding:2px 5px;background:var(--cc-raised)}
+    .settings {font-size:10px}
+    @media(max-width:370px) {.panel{width:min(432px,calc(100vw - 12px))}.head{padding:13px}.body{padding:12px}.footer{padding:12px}}
+    @media(prefers-reduced-motion:reduce){.filterChip{transition:none}}
+
   `;
 
   const svgIcon = (name, size = 18) => {
@@ -264,6 +349,7 @@
     clipFile = null;
     downloads = [];
     filterText = '';
+    filterKind = 'all';
     selected.clear();
     busy = false;
   }
@@ -401,9 +487,13 @@
   }
   function drawDownloadItems(list, message = '') {
     list.replaceChildren();
-    const visible = downloads.filter(item => item.name.toLocaleLowerCase('pt-BR').includes(filterText.toLocaleLowerCase('pt-BR')));
+    const visible = downloads.filter(item => {
+      const image = (item.mime || '').startsWith('image/') || ['png','jpg','jpeg','webp','gif','bmp','svg','avif'].includes(U.extension(item.name));
+      return (filterKind === 'all' || (filterKind === 'images' ? image : !image)) &&
+        item.name.toLocaleLowerCase('pt-BR').includes(filterText.toLocaleLowerCase('pt-BR'));
+    });
     if (!visible.length) {
-      list.append(el('div', 'empty', filterText ? 'Nenhum arquivo corresponde à busca.' : (message || 'Nenhum download compatível encontrado.')));
+      list.append(el('div', 'empty', filterText || filterKind !== 'all' ? 'Nenhum arquivo corresponde aos filtros.' : (message || 'Nenhum download compatível encontrado.')));
       return;
     }
     for (const item of visible) {
@@ -412,6 +502,10 @@
       button.setAttribute('aria-label', item.name);
       button.setAttribute('aria-pressed', 'false');
       const fileIcon = el('span', 'fileIcon');
+      const ext = U.extension(item.name);
+      if (['png','jpg','jpeg','webp','gif','bmp','svg','avif'].includes(ext)) fileIcon.classList.add('type-image');
+      else if (['pdf','doc','docx','txt'].includes(ext)) fileIcon.classList.add('type-doc');
+      else if (['xls','xlsx','csv'].includes(ext)) fileIcon.classList.add('type-sheet');
       if (item.previewUrl || (item.icon && item.icon.startsWith('data:'))) {
         const img = el('img'); img.src = item.previewUrl || item.icon; img.alt = ''; fileIcon.append(img);
       } else fileIcon.textContent = (U.extension(item.name) || 'FILE').slice(0, 4).toUpperCase();
@@ -419,6 +513,9 @@
       fileText.append(el('div', 'fileTitle', item.name),
         el('div', 'fileMeta', `${U.sizeLabel(item.size)} · ${item.date ? new Date(item.date).toLocaleDateString('pt-BR') : 'Recente'}`));
       const tag = el('span', 'fileTag', (U.extension(item.name) || 'FILE').slice(0, 5).toUpperCase());
+      if (fileIcon.classList.contains('type-image')) tag.classList.add('type-image');
+      if (fileIcon.classList.contains('type-sheet')) tag.classList.add('type-sheet');
+      if (fileIcon.classList.contains('type-doc')) tag.classList.add('type-doc');
       button.append(fileIcon, fileText, tag, el('span', 'check'));
       button.addEventListener('click', () => chooseItem(button.dataset.key));
       list.append(button);
@@ -438,7 +535,27 @@
       input.value = filterText;
       search.append(input);
       section.append(search);
-      const list = el('div', 'files'); section.append(list);
+      const filters = el('div', 'fileFilters');
+      const all = el('button', 'filterChip', 'Todos');
+      const images = el('button', 'filterChip', 'Imagens');
+      const other = el('button', 'filterChip', 'Outros');
+      const chips = [['all', all], ['images', images], ['other', other]];
+      const list = el('div', 'files');
+      for (const [kind, chip] of chips) {
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(filterKind === kind));
+        chip.classList.toggle('active', filterKind === kind);
+        chip.addEventListener('click', () => {
+          filterKind = kind;
+          for (const [value, button] of chips) {
+            button.classList.toggle('active', value === kind);
+            button.setAttribute('aria-pressed', String(value === kind));
+          }
+          drawDownloadItems(list);
+        });
+        filters.append(chip);
+      }
+      section.append(filters, list);
       input.addEventListener('input', () => {filterText = input.value; drawDownloadItems(list);});
       drawDownloadItems(list, message);
       return;
@@ -493,8 +610,8 @@
   }
   function position(rect) {
     const panel = root.querySelector('.panel');
-    const w = Math.min(414, window.innerWidth - 24);
-    const h = Math.min(panel.getBoundingClientRect().height, 620, window.innerHeight - 24);
+    const w = Math.min(432, window.innerWidth - 20);
+    const h = Math.min(panel.getBoundingClientRect().height, 650, window.innerHeight - 20);
     const x = rect?.width > 0 ? rect.left : anchor.x;
     const y = rect?.height > 0 ? rect.bottom + 8 : anchor.y + 9;
     const left = Math.max(12, Math.min(x, window.innerWidth - w - 12));
@@ -517,7 +634,7 @@
     panel.setAttribute('aria-label', 'Copia & Cola, selecionar anexo');
     const head = el('div', 'head');
     const logo = el('span', 'logo'); logo.append(svgIcon('upload', 22));
-    const brand = el('div', 'brand'); brand.append(el('div', 'name', 'Copia & Cola'), el('div', 'subtitle', 'Anexe arquivos sem sair da página'));
+    const brand = el('div', 'brand'); brand.append(el('div', 'brandEyebrow', 'SEU HUB DE ANEXOS'), el('div', 'name', 'Copia & Cola'), el('div', 'subtitle', 'Tudo pronto para o próximo upload'));
     const closeButton = el('button', 'close'); closeButton.append(svgIcon('close', 18)); closeButton.type = 'button'; closeButton.setAttribute('aria-label', 'Fechar');
     closeButton.addEventListener('click', close);
     head.append(logo, brand, closeButton);
@@ -534,7 +651,8 @@
     action.addEventListener('click', attachSelection);
     footer.append(native, action);
     const bottom = el('div', 'bottom');
-    bottom.append(el('span', '', 'Esc para fechar'));
+    const keyboardHelp = el('span', 'keyboardHelp'); keyboardHelp.append(el('kbd', '', 'ESC'), el('span', '', 'para fechar'));
+    bottom.append(keyboardHelp);
     const settings = el('button', 'settings'); settings.append(svgIcon('settings', 13), el('span', '', 'Preferências')); settings.type = 'button';
     settings.addEventListener('click', () => send({type: 'CC_OPTIONS'})); bottom.append(settings);
     scroller.append(body);
